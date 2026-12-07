@@ -7,6 +7,7 @@ import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Field } from '../components/Field';
 import { KeyboardScreen } from '../components/KeyboardScreen';
+import { ChangePasswordCard } from '../components/ChangePasswordCard';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { useAuth } from '../context/AuthContext';
 import { updateUserProfile } from '../api/auth';
@@ -91,6 +92,7 @@ export function StudentProfileScreen({ navigation }: any) {
           />
           <PrimaryButton title="Save changes" loading={mutation.isPending} onPress={save} />
         </Card>
+        <ChangePasswordCard style={{ marginTop: 16 }} />
       </KeyboardScreen>
     </View>
   );

@@ -148,3 +148,12 @@ export async function resetParentPassword(email: string) {
   });
   return response.data;
 }
+
+/** Any signed-in user (parent, teacher, student) changes their own password. */
+export async function changePassword(payload: { currentPassword: string; newPassword: string }) {
+  const response = await apiFetch<{ success: boolean; data: { passwordChanged: boolean } }>(
+    '/auth/change-password',
+    { method: 'POST', body: JSON.stringify(payload) },
+  );
+  return response.data;
+}

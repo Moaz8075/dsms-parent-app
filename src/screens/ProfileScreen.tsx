@@ -3,6 +3,7 @@ import { Alert, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { Card } from '../components/Card';
+import { ChangePasswordCard } from '../components/ChangePasswordCard';
 import { Field } from '../components/Field';
 import { KeyboardScreen } from '../components/KeyboardScreen';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -119,6 +120,8 @@ function ParentProfileScreen({ navigation }: any) {
               ))
             )}
           </Card>
+
+          <ChangePasswordCard style={{ marginTop: 16 }} />
       </KeyboardScreen>
     </View>
   );
