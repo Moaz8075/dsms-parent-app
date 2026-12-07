@@ -11,7 +11,7 @@ import { EmptyState, ErrorState, LoadingState } from '../components/States';
 import { useAuth } from '../context/AuthContext';
 import { useParentFees, useSubmitPaymentReceipt } from '../hooks/useParentQueries';
 import { colors } from '../theme';
-import { formatMoney } from '../utils/format';
+import { formatMoney, formatPeriod } from '../utils/format';
 import { shareVoucherPdf } from '../utils/voucherPdf';
 import type { Invoice } from '../types';
 
@@ -104,6 +104,7 @@ export function FeesScreen({ navigation }: any) {
             <Text style={styles.section}>Invoice breakdown</Text>
             <Card>
               <Text style={styles.invoiceNo}>{current.invoiceNumber}</Text>
+              {current.period ? <Text style={styles.help}>Covers {formatPeriod(current.period)}</Text> : null}
               {current.items.map((item, idx) => (
                 <View key={`${item.description}-${idx}`} style={styles.itemRow}>
                   <Text style={[styles.itemName, item.isArrears && { color: colors.danger, fontWeight: '700' }]}>{item.description}</Text>
@@ -182,6 +183,7 @@ export function FeesScreen({ navigation }: any) {
                 <View style={styles.itemRow}>
                   <View>
                     <Text style={styles.itemName}>{inv.invoiceNumber}</Text>
+                    {inv.period ? <Text style={styles.help}>{formatPeriod(inv.period)}</Text> : null}
                     <Text style={styles.help}>{inv.dueDate ? `Due ${inv.dueDate}` : ''}</Text>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>

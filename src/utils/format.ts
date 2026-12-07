@@ -16,6 +16,16 @@ export function greeting() {
   return 'Good evening';
 }
 
+/** "08/2026" -> "Aug 2026"; an instalment's "Aug–Oct 2026" is already readable and is returned as is. */
+export function formatPeriod(period?: string | null) {
+  if (!period) return '';
+  const m = /^(\d{1,2})\/(\d{4})$/.exec(period.trim());
+  if (!m) return period;
+  const month = Number(m[1]);
+  if (month < 1 || month > 12) return period;
+  return `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1]} ${m[2]}`;
+}
+
 export function formatMoney(amount?: number | null) {
   const value = Number(amount ?? 0);
   return `Rs ${value.toLocaleString('en-PK', { maximumFractionDigits: 0 })}`;
